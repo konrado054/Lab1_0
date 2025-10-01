@@ -1,17 +1,14 @@
+const path = require('path');
 const express = require('express');
 const router = express.Router();
 
 
 
-router.get('/add-product', (req, res, next) => {
-    res.send('<h1>Insert product name</h1>' + 
-    '<form action="/add-product" method="POST">' +
-    '<input type="text" name="title">' +
-    '<button type="submit">Send product name</button>' +
-    '</form>');
+router.get('/add-product', (req, res, next) => { 
+        res.sendFile(path.join(__dirname, '..', 'views', 'add-product.html'));
 });
 
-router.post('/admin/add-product', (req, res, next) => {
+router.post('/add-product', (req, res, next) => {
     console.log('Received data: ', req.body);
     res.redirect('/');
 });
